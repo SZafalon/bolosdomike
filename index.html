@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAKE & CO. | Receitas de Alta Performance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* BASE & VARIÁVEIS - INSPIRADO NA ESTÉTICA STANLEY */
+        :root {
+            --bg-dark: #121315;
+            --bg-card: #1c1d21;
+            --accent-gold: #e5a93c;
+            --text-light: #f4f4f6;
+            --text-muted: #a0a5b1;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        /* HEADER & NAVEGAÇÃO */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(18, 19, 21, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            height: 75vh;
+            background: linear-gradient(rgba(18, 19, 21, 0.5), rgba(18, 19, 21, 0.95)),
+                        url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1.5rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-tag {
+            font-family: var(--font-heading);
+            color: var(--accent-gold);
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 1rem 2.5rem;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #f5b74c;
+            transform: translateY(-2px);
+        }
+
+        /* BANNER DE DESTAQUES (ESTILO STANLEY BAR) */
+        .features-bar {
+            background-color: #0b0c0d;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 0;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .feature-item h4 {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+        }
+
+        .feature-item p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* GRID DE RECEITAS */
+        .catalog {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header div {
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-gold);
+            margin-top: 0.5rem;
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .recipe-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(229, 169, 60, 0.4);
+        }
+
+        .card-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .recipe-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: rgba(18, 19, 21, 0.85);
+            color: var(--accent-gold);
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.3rem 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: blur(4px);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .btn-card {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 0;
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-card:hover {
+            background-color: var(--text-light);
+            color: var(--bg-dark);
+        }
+
+        /* MODAL DE RECEITAS */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .modal-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .modal-body h4 {
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            margin: 1.5rem 0 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .modal-body ul, .modal-body ol {
+            padding-left: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .modal-body li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #080809;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">BAKE <span>& CO.</span></div>
+            <ul class="nav-links">
+                <li><a href="#catalog">Receitas</a></li>
+                <li><a href="#about">Filosofia</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-tag">Construído para impressionar</p>
+            <h1>Engenharia da Confeitaria</h1>
+            <p>Receitas de alta precisão desenvolvidas para quem busca sabor marcante e estrutura impecável.</p>
+            <a href="#catalog" class="btn-primary">Explorar Receitas</a>
+        </div>
+    </section>
+
+    <!-- BARRA DE ESPECIFICAÇÕES -->
+    <section class="features-bar">
+        <div class="features-container">
+            <div class="feature-item">
+                <h4>Precisão Grama a Grama</h4>
+                <p>Medidas exatas para resultados perfeitos</p>
+            </div>
+            <div class="feature-item">
+                <h4>Estrutura Lendária</h4>
+                <p>Massas macias e estruturadas</p>
+            </div>
+            <div class="feature-item">
+                <h4>Sabor Incomparável</h4>
+                <p>Ingredientes testados e aprovados</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VITRINE DE RECEITAS -->
+    <main class="catalog" id="catalog">
+        <div class="section-header">
+            <h2>Coleção Principal</h2>
+            <div></div>
+        </div>
+
+        <div class="recipe-grid">
+            <!-- CARD 1 -->
+            <article class="recipe-card">
+                <div class="card-image">
+                    <span class="badge">Clássico</span>
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=800&auto=format&fit=crop" alt="Bolo de Cenoura">
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">Preparo: 50 min | Rendimento: 10 porções</div>
+                    <h3 class="card-title">Bolo de Cenoura Gourmet</h3>
+                    <p class="card-desc">Massa fofinha equilibrada com cobertura aveludada de brigadeiro 50% cacau.</p>
+                    <button class="btn-card" onclick="openRecipe('cenoura')">Ver Receita</button>
+                </div>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="recipe-card">
+                <div class="card-image">
+                    <span class="badge">Elegante</span>
+                    <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?q=80&w=800&auto=format&fit=crop" alt="Bolo Red Velvet">
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">Preparo: 1h 10min | Rendimento: 12 porções</div>
+                    <h3 class="card-title">Red Velvet Tradicional</h3>
+                    <p class="card-desc">Massa aveludada com toque suave de baunilha e recheio rico de Cream Cheese Frosting.</p>
+                    <button class="btn-card" onclick="openRecipe('redvelvet')">Ver Receita</button>
+                </div>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="recipe-card">
+                <div class="card-image">
+                    <span class="badge">Intenso</span>
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800&auto=format&fit=crop" alt="Bolo Fudge Chocolate">
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">Preparo: 45 min | Rendimento: 8 porções</div>
+                    <h3 class="card-title">Bolo Fudge de Chocolate</h3>
+                    <p class="card-desc">Denso, úmido e recheado de cacau nobre. Para quem aprecia chocolate de verdade.</p>
+                    <button class="btn-card" onclick="openRecipe('fudge')">Ver Receita</button>
+                </div>
+            </article>
+
+            <!-- CARD 4 -->
+            <article class="recipe-card">
+                <div class="card-image">
+                    <span class="badge">Refrescante</span>
+                    <img src="https://images.unsplash.com/photo-1534766555764-ce878a5e3a2b?q=80&w=800&auto=format&fit=crop" alt="Bolo de Limão">
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">Preparo: 40 min | Rendimento: 10 porções</div>
+                    <h3 class="card-title">Limão Siciliano & Papoula</h3>
+                    <p class="card-desc">Massa cítrica super perfumada finalizada com glacê de limão e raspas frescas.</p>
+                    <button class="btn-card" onclick="openRecipe('limao')">Ver Receita</button>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="recipeModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRecipe()">&times;</button>
+            <h3 class="modal-title" id="modalTitle">Título da Receita</h3>
+            <div class="modal-body" id="modalBody">
+                <!-- Conteúdo via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 BAKE & CO. Inspirado na durabilidade e presença da estética Stanley.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const recipesData = {
+            cenoura: {
+                title: "Bolo de Cenoura Gourmet",
+                ingredients: [
+                    "3 cenouras médias descascadas e picadas",
+                    "3 ovos grandes",
+                    "1 xícara de óleo vegetal",
+                    "2 xícaras de açúcar refinado",
+                    "2 xícaras de farinha de trigo",
+                    "1 colher (sopa) de fermento em pó",
+                    "Gourmet: 1 lata de leite condensado + 200g de creme de leite + 3 colheres de cacau 50%"
+                ],
+                steps: [
+                    "Bata no liquidificador a cenoura, os ovos e o óleo até obter um creme homogêneo.",
+                    "Em uma tigela, misture o açúcar e a farinha de trigo peneirados.",
+                    "Despeje o líquido na tigela e misture delicadamente até incorporar.",
+                    "Adicione o fermento e misture suavemente.",
+                    "Asse em forno pré-aquecido a 180°C por cerca de 40 minutos.",
+                    "Cozinhe os ingredientes da cobertura até dar o ponto de brigadeiro mole e cubra o bolo ainda morno."
+                ]
+            },
+            redvelvet: {
+                title: "Red Velvet Tradicional",
+                ingredients: [
+                    "2 e 1/2 xícaras de farinha de trigo",
+                    "1 e 1/2 xícara de açúcar",
+                    "1 colher (chá) de bicarbonato de sódio",
+                    "1 colher (sopa) de cacau em pó",
+                    "1 xícara de buttermilk (leite com 1 colher de limão)",
+                    "2 ovos",
+                    "1 e 1/2 xícara de óleo",
+                    "1 colher (chá) de corante vermelho em gel"
+                ],
+                steps: [
+                    "Peneire os ingredientes secos em uma tigela grande.",
+                    "Em outro recipiente, misture o buttermilk, ovos, óleo e o corante vermelho.",
+                    "Incorpore os líquidos aos secos sem bater em excesso.",
+                    "Asse em fôrmas untadas a 180°C por aproximadamente 30-35 minutos.",
+                    "Após esfriar, recheie com cream cheese batido com manteiga e açúcar de confeiteiro."
+                ]
+            },
+            fudge: {
+                title: "Bolo Fudge de Chocolate",
+                ingredients: [
+                    "200g de chocolate meio amargo nobre",
+                    "150g de manteiga sem sal",
+                    "1 xícara de açúcar mascavo",
+                    "3 ovos",
+                    "1/2 xícara de farinha de trigo",
+                    "2 colheres (sopa) de cacau 100%"
+                ],
+                steps: [
+                    "Derreta o chocolate juntamente com a manteiga em banho-maria ou micro-ondas.",
+                    "Adicione o açúcar mascavo e misture bem.",
+                    "Adicione os ovos um a um, mexendo a cada adição.",
+                    "Incorpore a farinha e o cacau em pó.",
+                    "Asse em fôrma com papel manteiga a 180°C por apenas 25 minutos (o centro deve continuar úmido)."
+                ]
+            },
+            limao: {
+                title: "Limão Siciliano & Papoula",
+                ingredients: [
+                    "2 xícaras de farinha de trigo",
+                    "1 e 1/2 xícara de açúcar",
+                    "100g de manteiga amolecida",
+                    "3 ovos",
+                    "Suco e raspas de 2 limões sicilianos",
+                    "1 colher (sopa) de sementes de papoula",
+                    "1 colher (sopa) de fermento"
+                ],
+                steps: [
+                    "Bata a manteiga com o açúcar até formar um creme claro.",
+                    "Adicione os ovos um a um.",
+                    "Alterne a entrada da farinha com o suco de limão.",
+                    "Finalize com as raspas, as sementes de papoula e o fermento.",
+                    "Asse a 180°C por 35 minutos e finalize com glacê de açúcar de confeiteiro e suco de limão."
+                ]
+            }
+        };
+
+        function openRecipe(key) {
+            const recipe = recipesData[key];
+            if (!recipe) return;
+
+            document.getElementById('modalTitle').innerText = recipe.title;
+
+            let html = '<h4>Ingredientes:</h4><ul>';
+            recipe.ingredients.forEach(item => {
+                html += `<li>${item}</li>`;
+            });
+            html += '</ul><h4>Modo de Preparo:</h4><ol>';
+            recipe.steps.forEach(step => {
+                html += `<li>${step}</li>`;
+            });
+            html += '</ol>';
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('recipeModal').style.display = 'flex';
+        }
+
+        function closeRecipe() {
+            document.getElementById('recipeModal').style.display = 'none';
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('recipeModal');
+            if (event.target === modal) {
+                closeRecipe();
+            }
+        }
+    </script>
+</body>
+</html>
